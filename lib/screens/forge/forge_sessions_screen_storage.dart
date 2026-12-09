@@ -184,6 +184,19 @@ mixin _ForgeSessionsScreenStorage on State<ForgeSessionsScreen> {
   bool _executionConsentPreviewStale = false;
   bool _loadingExecutionConsentPreview = false;
   int _executionConsentPreviewGeneration = 0;
+  int _executionConsentSelectionGeneration = 0;
+  int _executionConsentMutationGeneration = 0;
+  int _authorizationGeneration = 0;
+  _PendingExecutionConsentGrant? _pendingExecutionConsentGrant;
+  _PendingExecutionConsentRevocation? _pendingExecutionConsentRevocation;
+  ForgeExecutionConsentGrantResult? _executionConsentGrantResult;
+  ForgeExecutionConsentRevocationResult? _executionConsentRevocationResult;
+  String? _executionConsentGrantError;
+  String? _executionConsentRevocationError;
+  bool _submittingExecutionConsentGrant = false;
+  bool _submittingExecutionConsentRevocation = false;
+  bool _reviewingExecutionConsentGrant = false;
+  Route<dynamic>? _executionConsentConfirmationRoute;
   // This is a process-local display filter over the owner-scoped Conversation
   // page.  The instance/session envelope is explicitly unverified, so the
   // filter never changes the authenticated request, Prompt write, or session

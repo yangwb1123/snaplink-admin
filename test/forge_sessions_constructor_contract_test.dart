@@ -17,6 +17,7 @@ List<bool> _switches(ForgeSessionsGate gate) => [
   gate.enableRunExecutionEvidenceCandidate,
   gate.enableExecutionReconciliationCandidate,
   gate.enableExecutionConsentPreviewCandidate,
+  gate.enableExecutionConsentMutationCandidate,
   gate.enableRunnerAttemptBoundaryCandidate,
   gate.enableRunnerAttemptBoundaryProjection,
   gate.enablePendingRunIntentCandidate,
@@ -51,6 +52,7 @@ List<String?> _origins(ForgeSessionsGate gate) => [
   gate.runExecutionEvidenceCandidateApiOrigin,
   gate.executionReconciliationCandidateApiOrigin,
   gate.executionConsentPreviewCandidateApiOrigin,
+  gate.executionConsentMutationCandidateApiOrigin,
   gate.runnerAttemptBoundaryCandidateApiOrigin,
   gate.pendingRunIntentCandidateApiOrigin,
   gate.promptAppendReceiptCandidateApiOrigin,
@@ -101,6 +103,7 @@ void main() {
       enableRunExecutionEvidenceCandidate: true,
       enableExecutionReconciliationCandidate: true,
       enableExecutionConsentPreviewCandidate: true,
+      enableExecutionConsentMutationCandidate: true,
       enableRunnerAttemptBoundaryCandidate: true,
       enableRunnerAttemptBoundaryProjection: true,
       enablePendingRunIntentCandidate: true,
@@ -134,41 +137,42 @@ void main() {
       runExecutionEvidenceCandidateApiOrigin: 'https://candidate-6.invalid',
       executionReconciliationCandidateApiOrigin: 'https://candidate-7.invalid',
       executionConsentPreviewCandidateApiOrigin: 'https://candidate-8.invalid',
-      runnerAttemptBoundaryCandidateApiOrigin: 'https://candidate-9.invalid',
-      pendingRunIntentCandidateApiOrigin: 'https://candidate-10.invalid',
-      promptAppendReceiptCandidateApiOrigin: 'https://candidate-11.invalid',
-      deviceInventoryCandidateApiOrigin: 'https://candidate-12.invalid',
+      executionConsentMutationCandidateApiOrigin: 'https://candidate-9.invalid',
+      runnerAttemptBoundaryCandidateApiOrigin: 'https://candidate-10.invalid',
+      pendingRunIntentCandidateApiOrigin: 'https://candidate-11.invalid',
+      promptAppendReceiptCandidateApiOrigin: 'https://candidate-12.invalid',
+      deviceInventoryCandidateApiOrigin: 'https://candidate-13.invalid',
       deviceInventoryResourceConvergenceCandidateApiOrigin:
-          'https://candidate-13.invalid',
-      deviceInventoryRegistryPlacementPreviewCandidateApiOrigin:
           'https://candidate-14.invalid',
-      schedulerSelectionPreviewCandidateApiOrigin:
+      deviceInventoryRegistryPlacementPreviewCandidateApiOrigin:
           'https://candidate-15.invalid',
-      schedulerSelectionLeaseCandidateApiOrigin: 'https://candidate-16.invalid',
+      schedulerSelectionPreviewCandidateApiOrigin:
+          'https://candidate-16.invalid',
+      schedulerSelectionLeaseCandidateApiOrigin: 'https://candidate-17.invalid',
       schedulerSelectionLeaseRenewalCandidateApiOrigin:
-          'https://candidate-17.invalid',
-      schedulerSelectionLeaseReleaseCandidateApiOrigin:
           'https://candidate-18.invalid',
-      clientInstanceResourceViewCandidateApiOrigin:
+      schedulerSelectionLeaseReleaseCandidateApiOrigin:
           'https://candidate-19.invalid',
-      runAttemptLeaseDispatchPreflightCandidateApiOrigin:
+      clientInstanceResourceViewCandidateApiOrigin:
           'https://candidate-20.invalid',
-      runnerDispatchPlanPreviewCandidateApiOrigin:
+      runAttemptLeaseDispatchPreflightCandidateApiOrigin:
           'https://candidate-21.invalid',
-      runnerDispatchAdmissionCandidateApiOrigin: 'https://candidate-22.invalid',
+      runnerDispatchPlanPreviewCandidateApiOrigin:
+          'https://candidate-22.invalid',
+      runnerDispatchAdmissionCandidateApiOrigin: 'https://candidate-23.invalid',
       runnerTransportAdmissionCandidateApiOrigin:
-          'https://candidate-23.invalid',
-      runnerExecutionBoundaryCandidateApiOrigin: 'https://candidate-24.invalid',
+          'https://candidate-24.invalid',
+      runnerExecutionBoundaryCandidateApiOrigin: 'https://candidate-25.invalid',
       clientInstanceSessionViewCandidateApiOrigin:
-          'https://candidate-25.invalid',
-      clientInstanceSessionResourceConvergenceCandidateApiOrigin:
           'https://candidate-26.invalid',
-      lifecycleRegistryCandidateApiOrigin: 'https://candidate-27.invalid',
-      deviceCredentialCandidateApiOrigin: 'https://candidate-28.invalid',
+      clientInstanceSessionResourceConvergenceCandidateApiOrigin:
+          'https://candidate-27.invalid',
+      lifecycleRegistryCandidateApiOrigin: 'https://candidate-28.invalid',
+      deviceCredentialCandidateApiOrigin: 'https://candidate-29.invalid',
     );
     expect(_switches(gate), everyElement(isTrue));
     expect(_origins(gate), [
-      for (var i = 0; i < 29; i++) 'https://candidate-$i.invalid',
+      for (var i = 0; i < 30; i++) 'https://candidate-$i.invalid',
     ]);
   });
 
@@ -197,6 +201,8 @@ void main() {
     expect(screen.schedulerSelectionLeaseReleaseReader, isNull);
     expect(screen.promptAppendReceiptSubmitter, isNull);
     expect(screen.pendingRunIntentSubmitter, isNull);
+    expect(screen.executionConsentGrantSubmitter, isNull);
+    expect(screen.executionConsentRevocationSubmitter, isNull);
   });
 
   test('inherited transport values retain clients, store, route and Key', () {

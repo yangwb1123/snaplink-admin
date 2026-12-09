@@ -25,6 +25,8 @@ extension _ForgeSessionsScreenApplyRunnerChanges on _ForgeSessionsScreenState {
         changes.executionReconciliationChanged;
     final executionConsentPreviewChanged =
         changes.executionConsentPreviewChanged;
+    final executionConsentMutationChanged =
+        changes.executionConsentMutationChanged;
     if (runAttemptLeaseDispatchPreflightChanged) {
       _update(_clearRunAttemptLeaseDispatchPreflight);
       unawaited(_loadRunAttemptLeaseDispatchPreflightIfRequested());
@@ -72,6 +74,9 @@ extension _ForgeSessionsScreenApplyRunnerChanges on _ForgeSessionsScreenState {
     if (executionConsentPreviewChanged) {
       _update(_clearExecutionConsentPreview);
       unawaited(_loadExecutionConsentPreviewIfRequested());
+    }
+    if (executionConsentMutationChanged && !executionConsentPreviewChanged) {
+      _update(_clearExecutionConsentMutationState);
     }
   }
 }

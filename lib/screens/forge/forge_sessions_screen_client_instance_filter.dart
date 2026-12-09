@@ -115,6 +115,10 @@ extension _ForgeSessionsScreenClientInstanceFilter
     Iterable<ForgeClientInstanceSessionViewInstance>? instances,
     String? instanceID,
   ) {
+    if (_pendingExecutionConsentGrant != null ||
+        _pendingExecutionConsentRevocation != null) {
+      return;
+    }
     final visible = conversationsForClientInstance(instances, instanceID);
     final currentID = _selected?.conversation.id;
     final currentVisible = visible.any(

@@ -2,6 +2,14 @@ part of 'forge_sessions_screen.dart';
 
 /// Typed documentation for the unchanged ForgeSessionsScreen constructor surface.
 abstract interface class _ForgeSessionsScreenContract2 {
+  /// Explicit owner-bound execution-consent mutations. Both callbacks are
+  /// required before controls are rendered; the default screen leaves both
+  /// unset, and a preview callback alone never grants write authority.
+  ForgeExecutionConsentGrantSubmitter? get executionConsentGrantSubmitter;
+
+  ForgeExecutionConsentRevocationSubmitter?
+  get executionConsentRevocationSubmitter;
+
   /// Optional bounded JSON reader for the local placement evaluation preview.
   /// A supplied reader remains request-free and process-local.
   Future<String?> Function()? get deviceInventoryPlacementEvaluationFileReader;

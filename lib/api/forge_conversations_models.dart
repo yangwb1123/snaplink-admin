@@ -4,6 +4,7 @@ part 'forge_conversations_models_prompts.dart';
 part 'forge_conversations_models_runs.dart';
 part 'forge_conversations_models_prompt_validation.dart';
 part 'forge_conversations_models_changes.dart';
+part 'forge_conversations_models_execution_consent.dart';
 
 typedef ForgeJson = Map<String, dynamic>;
 
@@ -131,66 +132,6 @@ class ForgeOwnedConversation {
       aggregateVersion: _requiredPositiveInt(json, 'aggregate_version'),
     );
   }
-}
-
-/// The read-only execution-consent preview returned for one owned
-/// Conversation. This candidate is metadata only: it does not grant consent,
-/// create a Run, select a device, or release execution authority.
-///
-/// Keep this DTO closed because the preview is also the exact input contract
-/// for the later explicit consent confirmation. Unknown fields must not be
-/// silently carried into a confirmation flow.
-class ForgeExecutionConsentPreview {
-  final String conversationID;
-  final String projectID;
-  final String profileID;
-  final String profileSHA256;
-  final int maximumTTLMS;
-
-  const ForgeExecutionConsentPreview({
-    required this.conversationID,
-    required this.projectID,
-    required this.profileID,
-    required this.profileSHA256,
-    required this.maximumTTLMS,
-  });
-
-  factory ForgeExecutionConsentPreview.fromJson(ForgeJson json) {
-    _requireExactKeys(json, const {
-      'conversation_id',
-      'project_id',
-      'profile_id',
-      'profile_sha256',
-      'maximum_ttl_ms',
-    });
-    final conversationID = _requiredExactText(json, 'conversation_id');
-    final projectID = _requiredExactText(json, 'project_id');
-    final profileID = _requiredExactText(json, 'profile_id');
-    final profileSHA256 = _requiredExactText(json, 'profile_sha256');
-    final maximumTTLMS = _requiredPositiveInt(json, 'maximum_ttl_ms');
-    if (!_validConversationID(conversationID) ||
-        !_validConversationID(projectID) ||
-        !_validConversationID(profileID) ||
-        !RegExp(r'^[0-9a-f]{64}$').hasMatch(profileSHA256) ||
-        maximumTTLMS > _maxForgeExecutionConsentTTLMS) {
-      throw const FormatException('Invalid Forge execution consent preview.');
-    }
-    return ForgeExecutionConsentPreview(
-      conversationID: conversationID,
-      projectID: projectID,
-      profileID: profileID,
-      profileSHA256: profileSHA256,
-      maximumTTLMS: maximumTTLMS,
-    );
-  }
-
-  ForgeJson toJson() => {
-    'conversation_id': conversationID,
-    'project_id': projectID,
-    'profile_id': profileID,
-    'profile_sha256': profileSHA256,
-    'maximum_ttl_ms': maximumTTLMS,
-  };
 }
 
 class ForgeConversationPage {

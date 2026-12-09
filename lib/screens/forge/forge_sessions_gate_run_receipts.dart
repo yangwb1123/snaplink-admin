@@ -272,4 +272,59 @@ extension _ForgeSessionsGateRunReceipts on _ForgeSessionsGateState {
           );
         };
   }
+
+  void _configureExecutionConsentMutationCandidate(String? token) {
+    final expectedOwner = widget.executionConsentPreviewOwner;
+    final origin = widget.executionConsentMutationCandidateApiOrigin;
+    if (token == null ||
+        !widget.enableExecutionConsentMutationCandidate ||
+        expectedOwner == null ||
+        origin == null ||
+        origin.trim().isEmpty) {
+      return;
+    }
+    final api = ForgeConversationsApi(
+      baseUrl: origin,
+      accessToken: token,
+      httpClient: widget.httpClient,
+    );
+    _executionConsentMutationCandidateApi = api;
+    _executionConsentMutationCandidateGrantSubmitter =
+        ({
+          required owner,
+          required conversationID,
+          required request,
+          required idempotencyKey,
+        }) {
+          if (owner != expectedOwner) {
+            return Future<ForgeExecutionConsentGrantResult>.error(
+              const FormatException('Forge execution consent owner changed.'),
+            );
+          }
+          return api.grantExecutionConsent(
+            conversationID: conversationID,
+            request: request,
+            idempotencyKey: idempotencyKey,
+          );
+        };
+    _executionConsentMutationCandidateRevocationSubmitter =
+        ({required owner, required grantID, required idempotencyKey}) {
+          if (owner != expectedOwner) {
+            return Future<ForgeExecutionConsentRevocationResult>.error(
+              const FormatException('Forge execution consent owner changed.'),
+            );
+          }
+          return api.revokeExecutionConsent(
+            grantID: grantID,
+            idempotencyKey: idempotencyKey,
+          );
+        };
+  }
+
+  void _clearExecutionConsentMutationCandidate({required bool closeApi}) {
+    if (closeApi) _executionConsentMutationCandidateApi?.close();
+    _executionConsentMutationCandidateApi = null;
+    _executionConsentMutationCandidateGrantSubmitter = null;
+    _executionConsentMutationCandidateRevocationSubmitter = null;
+  }
 }

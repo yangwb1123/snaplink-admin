@@ -87,6 +87,7 @@ class _ForgeSessionsScreenState extends State<ForgeSessionsScreen>
 
   @override
   void dispose() {
+    _dismissExecutionConsentConfirmationDialog();
     WidgetsBinding.instance.removeObserver(this);
     _cancelLocationChange();
     _stopChangeSyncTimer();

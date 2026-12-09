@@ -62,6 +62,8 @@ abstract class _ForgeSessionsGateInputs extends _ForgeCandidateGate {
     super.executionReconciliationCandidateApiOrigin,
     super.enableExecutionConsentPreviewCandidate,
     super.executionConsentPreviewCandidateApiOrigin,
+    super.enableExecutionConsentMutationCandidate,
+    super.executionConsentMutationCandidateApiOrigin,
     super.enableRunnerAttemptBoundaryCandidate,
     super.runnerAttemptBoundaryCandidateApiOrigin,
     super.enableRunnerAttemptBoundaryProjection,

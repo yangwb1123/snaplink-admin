@@ -27,6 +27,7 @@ typedef _ForgeSessionsWidgetChanges = ({
   bool localRunnerPreviewChanged,
   bool executionReconciliationChanged,
   bool executionConsentPreviewChanged,
+  bool executionConsentMutationChanged,
   bool runObservedReaderChanged,
   bool runExecutionEvidenceChanged,
   bool sessionRunnerReceiptHistoryCandidateChanged,
@@ -173,6 +174,11 @@ extension _ForgeSessionsWidgetChangesProjection on _ForgeSessionsScreenState {
             widget.executionConsentPreviewOwner ||
         oldWidget.executionConsentPreviewReader !=
             widget.executionConsentPreviewReader;
+    final executionConsentMutationChanged =
+        oldWidget.executionConsentGrantSubmitter !=
+            widget.executionConsentGrantSubmitter ||
+        oldWidget.executionConsentRevocationSubmitter !=
+            widget.executionConsentRevocationSubmitter;
     final runObservedReaderChanged =
         oldWidget.runObservedReader != widget.runObservedReader ||
         oldWidget.sessionRunnerReceiptObservationReader !=
@@ -235,6 +241,7 @@ extension _ForgeSessionsWidgetChangesProjection on _ForgeSessionsScreenState {
       localRunnerPreviewChanged: localRunnerPreviewChanged,
       executionReconciliationChanged: executionReconciliationChanged,
       executionConsentPreviewChanged: executionConsentPreviewChanged,
+      executionConsentMutationChanged: executionConsentMutationChanged,
       runObservedReaderChanged: runObservedReaderChanged,
       runExecutionEvidenceChanged: runExecutionEvidenceChanged,
       sessionRunnerReceiptHistoryCandidateChanged:

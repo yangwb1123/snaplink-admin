@@ -70,6 +70,7 @@ extension _ForgeSessionsDisplayRunnerItems on _ForgeSessionsScreenState {
             preview: executionConsentPreview,
           ),
         ),
+      ..._executionConsentMutationItems(context),
     ];
   }
 }

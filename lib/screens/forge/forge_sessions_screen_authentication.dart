@@ -35,6 +35,7 @@ extension _ForgeSessionsScreenAuthentication on _ForgeSessionsScreenState {
 
   Future<void> _clearSessionIfUnauthorized(Object error) async {
     if (!_isAuthorizationFailure(error)) return;
+    _authorizationGeneration++;
     _authorizationInvalidated = true;
     // Once the owner credential has been rejected, stop the foreground change
     // feed before clearing the view.  A timer tick that survives credential
@@ -66,6 +67,7 @@ extension _ForgeSessionsScreenAuthentication on _ForgeSessionsScreenState {
 
   void _signOutThisDevice() {
     if (_signingOut) return;
+    _authorizationGeneration++;
     _update(() {
       _signingOut = true;
       _signOutError = null;

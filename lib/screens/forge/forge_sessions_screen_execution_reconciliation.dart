@@ -202,10 +202,12 @@ extension _ForgeSessionsScreenExecutionReconciliation
   }
 
   void _clearExecutionConsentPreview() {
+    _executionConsentSelectionGeneration++;
     _executionConsentPreviewGeneration++;
     _fetchedExecutionConsentPreview = null;
     _executionConsentPreviewError = null;
     _executionConsentPreviewStale = false;
     _loadingExecutionConsentPreview = false;
+    _clearExecutionConsentMutationState();
   }
 }

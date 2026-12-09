@@ -8,6 +8,54 @@ const appForgePanelsSourceZh = <String, String>{
   'Client instance session view': '客户端实例会话视图',
   'Device credential lifecycle candidate': '设备凭据生命周期候选项',
   'Execution consent preview': '执行同意预览',
+  'Execution consent control': '执行同意控制',
+  'Confirm execution consent': '确认执行同意',
+  'Consent applies only to this exact Project, profile, digest, and expiry. It does not submit work.':
+      '同意仅适用于此处确认的项目、配置、摘要和到期时间；不会提交任何工作。',
+  'This consent action does not create a Run, select a device, acquire a lease, dispatch work, or contact a Runner.':
+      '此同意操作不会创建 Run、选择设备、获取租约、派发工作或联系 Runner。',
+  'This consent receipt does not create a Run, select a device, acquire a lease, dispatch work, or contact a Runner.':
+      '此同意回执不会创建 Run、选择设备、获取租约、派发工作或联系 Runner。',
+  'Execution consent granted': '已授予执行同意',
+  'Execution consent revoked': '已撤销执行同意',
+  'Review and grant consent': '审核并授予同意',
+  'Grant consent': '授予同意',
+  'Revoke this grant': '撤销此授权',
+  'Retry same grant request': '重试同一授权请求',
+  'Retry same revoke request': '重试同一撤销请求',
+  'Discard pending grant': '丢弃待处理授权',
+  'Discard pending revoke': '丢弃待处理撤销',
+  'Profile ID': '配置 ID',
+  'Profile SHA-256': '配置 SHA-256',
+  'Maximum TTL': '最大 TTL',
+  'Expiry (Unix ms)': '到期时间（Unix 毫秒）',
+  'Expires at (ms)': '到期时间（毫秒）',
+  'Grant ID': '授权 ID',
+  'Grant receipt': '授权回执',
+  'Revocation event': '撤销事件',
+  'Revocation receipt': '撤销回执',
+  'Revoked at (ms)': '撤销时间（毫秒）',
+  'created': '已创建',
+  'replayed': '已重放',
+  'Expiry must be future and within maximum TTL.': '到期时间必须在未来且不超过最大 TTL。',
+  'The confirmed expiry passed. Review a new grant request.':
+      '已确认的到期时间已过，请重新审核授权请求。',
+  'A fresh converged client-instance session/resource read is required.':
+      '需要最新且已收敛的客户端实例会话/资源读取结果。',
+  'Could not refresh the selected client instance. Retry explicitly.':
+      '无法刷新所选客户端实例，请显式重试。',
+  'The selected client instance no longer exposes this conversation.':
+      '所选客户端实例已不再公开此会话。',
+  'The consent preview changed. Review and confirm a new request.':
+      '同意预览已变化，请重新审核并确认新请求。',
+  'Consent anchors changed. Load and confirm a new preview.':
+      '同意锚点已变化，请加载并确认新的预览。',
+  'Consent state changed. Load a new preview before another action.':
+      '同意状态已变化，请在再次操作前加载新的预览。',
+  'The result is unknown. Retry reuses the exact request and key.':
+      '结果未知；重试将复用完全相同的请求与幂等键。',
+  'Client-instance state changed; the late result was not attached.':
+      '客户端实例状态已变化；迟到结果未附加到当前选择。',
   'Expand to read payload-free event markers.': '展开以查看不含载荷的事件标记。',
   'Forge preflight preview': 'Forge 预检预览',
   'Forge registry placement preview is refreshing or unavailable. Showing the last validated comparison; it may be stale.':

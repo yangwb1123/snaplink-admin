@@ -74,6 +74,9 @@ extension _ForgeSessionsScreenApplyReceiptChanges on _ForgeSessionsScreenState {
     }
     if (clientInstanceResourceViewPreviewChanged ||
         clientInstanceSessionViewPreviewChanged) {
+      if (_selectedClientInstanceID != null) {
+        _update(_clearExecutionConsentPreview);
+      }
       _reconcileSelectedClientInstanceProjection();
     }
   }

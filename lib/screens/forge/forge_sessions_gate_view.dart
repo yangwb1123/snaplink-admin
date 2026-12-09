@@ -86,6 +86,10 @@ extension _ForgeSessionsGateView on _ForgeSessionsGateState {
     final executionConsentPreviewReader =
         widget.executionConsentPreviewReader ??
         _executionConsentPreviewCandidateReader;
+    final executionConsentGrantSubmitter =
+        _executionConsentMutationCandidateGrantSubmitter;
+    final executionConsentRevocationSubmitter =
+        _executionConsentMutationCandidateRevocationSubmitter;
     final lifecycleRegistryReader =
         widget.lifecycleRegistryReader ?? _lifecycleRegistryCandidateReader;
     final deviceCredentialCandidateReader =
@@ -111,6 +115,7 @@ extension _ForgeSessionsGateView on _ForgeSessionsGateState {
       initialConversationID: _resolvedInitialConversationID,
       initialClientInstanceID: widget.initialClientInstanceID,
       httpClient: widget.httpClient,
+      credentialStore: _credentialStore,
       deviceObservation: widget.deviceObservation,
       deviceObservationRequest: widget.deviceObservationRequest,
       runIntentObservation: widget.runIntentObservation,
@@ -152,6 +157,8 @@ extension _ForgeSessionsGateView on _ForgeSessionsGateState {
       executionReconciliationReader: executionReconciliationReader,
       executionConsentPreviewOwner: widget.executionConsentPreviewOwner,
       executionConsentPreviewReader: executionConsentPreviewReader,
+      executionConsentGrantSubmitter: executionConsentGrantSubmitter,
+      executionConsentRevocationSubmitter: executionConsentRevocationSubmitter,
       lifecycleRegistryOwner: widget.lifecycleRegistryOwner,
       lifecycleRegistryReader: lifecycleRegistryReader,
       deviceCredentialCandidateOwner: widget.deviceCredentialCandidateOwner,

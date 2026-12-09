@@ -86,11 +86,15 @@ extension _ForgeSessionsScreenClientInstanceReads on _ForgeSessionsScreenState {
   }
 
   void _clearClientInstanceSessionResourceConvergence() {
+    final hadActiveClientInstanceFilter = _selectedClientInstanceID != null;
     _clientInstanceSessionResourceConvergenceGeneration++;
     _fetchedClientInstanceSessionResourceConvergence = null;
     _clientInstanceSessionResourceConvergenceError = null;
     _clientInstanceSessionResourceConvergenceStale = false;
     _loadingClientInstanceSessionResourceConvergence = false;
+    if (hadActiveClientInstanceFilter) {
+      _clearRunDetailsForHiddenClientInstance();
+    }
   }
 
   Future<void> _loadClientInstanceSessionViewIfRequested({

@@ -74,6 +74,11 @@ class ForgeSessionsScreen extends _ForgeSessionsTransport
   @override
   final ForgeExecutionConsentPreviewReader? executionConsentPreviewReader;
   @override
+  final ForgeExecutionConsentGrantSubmitter? executionConsentGrantSubmitter;
+  @override
+  final ForgeExecutionConsentRevocationSubmitter?
+  executionConsentRevocationSubmitter;
+  @override
   final ForgeAttemptRequestPreviewFixture? attemptRequestPreview;
   @override
   final ForgeRunnerAttemptBoundaryObservation? runnerAttemptBoundaryPreview;
@@ -300,6 +305,8 @@ class ForgeSessionsScreen extends _ForgeSessionsTransport
     this.executionReconciliationReader,
     this.executionConsentPreviewOwner,
     this.executionConsentPreviewReader,
+    this.executionConsentGrantSubmitter,
+    this.executionConsentRevocationSubmitter,
     this.attemptRequestPreview,
     this.runnerAttemptBoundaryPreview,
     this.runnerAttemptBoundaryScope,

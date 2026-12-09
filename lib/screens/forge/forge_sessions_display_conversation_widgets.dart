@@ -55,7 +55,9 @@ extension _ForgeSessionsDisplayConversationWidgets
                 _creating ||
                     _appending ||
                     _pendingPrompt != null ||
-                    _submittingPendingRunIntent
+                    _submittingPendingRunIntent ||
+                    _pendingExecutionConsentGrant != null ||
+                    _pendingExecutionConsentRevocation != null
                 ? null
                 : _createConversation,
             icon: _creating
@@ -89,7 +91,11 @@ extension _ForgeSessionsDisplayConversationWidgets
         subtitle: Text(item.conversation.scope.label),
         trailing: selected ? const Icon(Icons.chevron_right) : null,
         onTap:
-            _appending || _pendingPrompt != null || _submittingPendingRunIntent
+            _appending ||
+                _pendingPrompt != null ||
+                _submittingPendingRunIntent ||
+                _pendingExecutionConsentGrant != null ||
+                _pendingExecutionConsentRevocation != null
             ? null
             : () => _selectConversation(item),
       ),

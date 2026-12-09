@@ -250,6 +250,8 @@ class ForgeSessionsGate extends _ForgeSessionsGateInputs
     this.executionConsentPreviewReader,
     super.enableExecutionConsentPreviewCandidate = false,
     super.executionConsentPreviewCandidateApiOrigin,
+    super.enableExecutionConsentMutationCandidate = false,
+    super.executionConsentMutationCandidateApiOrigin,
     super.attemptRequestPreview,
     super.runnerAttemptBoundaryPreview,
     this.runnerAttemptBoundaryScope,

@@ -1,5 +1,12 @@
 part of 'forge_conversations_api.dart';
 
+final class _ForgeJsonResponse {
+  final int statusCode;
+  final ForgeJson body;
+
+  const _ForgeJsonResponse({required this.statusCode, required this.body});
+}
+
 extension _ForgeConversationsHttp on ForgeConversationsApi {
   /// The preview route is a deterministic P3a comparison over the exact
   /// caller declaration. Keep a server response from silently changing the
@@ -11,6 +18,26 @@ extension _ForgeConversationsHttp on ForgeConversationsApi {
   ) => jsonEncode(actual.toJson()) == jsonEncode(expected.toJson());
 
   Future<ForgeJson> _requestJson(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Map<String, dynamic>? body,
+    String? idempotencyKey,
+    Set<int> expectedStatuses = const {200},
+    bool retryUnauthorized = true,
+  }) async => (await _requestJsonResponse(
+    method,
+    path,
+    query: query,
+    body: body,
+    idempotencyKey: idempotencyKey,
+    expectedStatuses: expectedStatuses,
+    retryUnauthorized: retryUnauthorized,
+  )).body;
+
+  /// Applies the existing transport policy while retaining the accepted HTTP
+  /// status for contracts whose fresh and replayed receipts differ by status.
+  Future<_ForgeJsonResponse> _requestJsonResponse(
     String method,
     String path, {
     Map<String, String>? query,
@@ -86,7 +113,7 @@ extension _ForgeConversationsHttp on ForgeConversationsApi {
         message: 'Forge returned an unexpected response.',
       );
     }
-    return root;
+    return _ForgeJsonResponse(statusCode: response.statusCode, body: root);
   }
 
   String _currentAccessToken() {

@@ -42,6 +42,10 @@ abstract class _ForgeCandidateGate extends StatefulWidget {
   @visibleForTesting
   final String? executionConsentPreviewCandidateApiOrigin;
   @visibleForTesting
+  final bool enableExecutionConsentMutationCandidate;
+  @visibleForTesting
+  final String? executionConsentMutationCandidateApiOrigin;
+  @visibleForTesting
   final bool enableRunnerAttemptBoundaryCandidate;
   @visibleForTesting
   final String? runnerAttemptBoundaryCandidateApiOrigin;
@@ -147,6 +151,8 @@ abstract class _ForgeCandidateGate extends StatefulWidget {
     this.executionReconciliationCandidateApiOrigin,
     this.enableExecutionConsentPreviewCandidate = false,
     this.executionConsentPreviewCandidateApiOrigin,
+    this.enableExecutionConsentMutationCandidate = false,
+    this.executionConsentMutationCandidateApiOrigin,
     this.enableRunnerAttemptBoundaryCandidate = false,
     this.runnerAttemptBoundaryCandidateApiOrigin,
     this.enableRunnerAttemptBoundaryProjection = false,

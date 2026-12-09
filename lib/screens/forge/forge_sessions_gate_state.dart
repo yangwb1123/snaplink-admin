@@ -120,6 +120,14 @@ class _ForgeSessionsGateState extends State<ForgeSessionsGate> {
 
   ForgeExecutionConsentPreviewReader? _executionConsentPreviewCandidateReader;
 
+  ForgeConversationsApi? _executionConsentMutationCandidateApi;
+
+  ForgeExecutionConsentGrantSubmitter?
+  _executionConsentMutationCandidateGrantSubmitter;
+
+  ForgeExecutionConsentRevocationSubmitter?
+  _executionConsentMutationCandidateRevocationSubmitter;
+
   ForgeConversationsApi? _lifecycleRegistryCandidateApi;
 
   ForgeLifecycleRegistryReader? _lifecycleRegistryCandidateReader;
@@ -151,6 +159,24 @@ class _ForgeSessionsGateState extends State<ForgeSessionsGate> {
   void initState() {
     super.initState();
     unawaited(_restoreSession());
+  }
+
+  @override
+  void didUpdateWidget(covariant ForgeSessionsGate oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final mutationCandidateChanged =
+        oldWidget.enableExecutionConsentMutationCandidate !=
+            widget.enableExecutionConsentMutationCandidate ||
+        oldWidget.executionConsentMutationCandidateApiOrigin !=
+            widget.executionConsentMutationCandidateApiOrigin ||
+        oldWidget.executionConsentPreviewOwner !=
+            widget.executionConsentPreviewOwner ||
+        oldWidget.httpClient != widget.httpClient;
+    if (!mutationCandidateChanged) return;
+    _clearExecutionConsentMutationCandidate(
+      closeApi: oldWidget.httpClient == null,
+    );
+    _configureExecutionConsentMutationCandidate(_token);
   }
 
   Future<void> _restoreSession() async {
@@ -187,6 +213,7 @@ class _ForgeSessionsGateState extends State<ForgeSessionsGate> {
     _configureRunnerAttemptBoundaryCandidate(token);
     _configureExecutionReconciliationCandidate(token);
     _configureExecutionConsentPreviewCandidate(token);
+    _configureExecutionConsentMutationCandidate(token);
     _configureLifecycleRegistryCandidate(token);
     _configureDeviceCredentialCandidate(token);
     _configurePendingRunIntentCandidate(token);
@@ -242,6 +269,7 @@ class _ForgeSessionsGateState extends State<ForgeSessionsGate> {
       _runnerAttemptBoundaryCandidateApi?.close();
       _executionReconciliationCandidateApi?.close();
       _executionConsentPreviewCandidateApi?.close();
+      _executionConsentMutationCandidateApi?.close();
       _lifecycleRegistryCandidateApi?.close();
       _deviceCredentialCandidateApi?.close();
       _pendingRunIntentCandidateApi?.close();

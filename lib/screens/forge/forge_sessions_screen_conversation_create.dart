@@ -2,7 +2,13 @@ part of 'forge_sessions_screen.dart';
 
 extension _ForgeSessionsScreenConversationCreate on _ForgeSessionsScreenState {
   Future<void> _createConversation() async {
-    if (_creating || _appending || _pendingPrompt != null) return;
+    if (_creating ||
+        _appending ||
+        _pendingPrompt != null ||
+        _pendingExecutionConsentGrant != null ||
+        _pendingExecutionConsentRevocation != null) {
+      return;
+    }
     final pending = _pendingCreate ?? _readCreateRequest();
     if (pending == null) return;
     _update(() {
@@ -129,6 +135,10 @@ extension _ForgeSessionsScreenConversationCreate on _ForgeSessionsScreenState {
     bool updateLocation = true,
     int? locationGeneration,
   }) async {
+    if (_pendingExecutionConsentGrant != null ||
+        _pendingExecutionConsentRevocation != null) {
+      return;
+    }
     if (!_conversationVisibleFromSelectedClientInstance(
       value.conversation.id,
     )) {

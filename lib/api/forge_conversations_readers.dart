@@ -195,6 +195,26 @@ typedef ForgeExecutionConsentPreviewReader =
       required String conversationID,
     });
 
+/// Grants consent for the exact retained preview confirmed by the owner.
+/// The callback is an explicit mutation seam and must remain unset on the
+/// normal shared Sessions surface.
+typedef ForgeExecutionConsentGrantSubmitter =
+    Future<ForgeExecutionConsentGrantResult> Function({
+      required ForgeDeviceOwner owner,
+      required String conversationID,
+      required ForgeExecutionConsentGrantRequest request,
+      required String idempotencyKey,
+    });
+
+/// Revokes one exact execution-consent grant. Retrying an uncertain DELETE
+/// must pass the same grant ID and idempotency key back through this seam.
+typedef ForgeExecutionConsentRevocationSubmitter =
+    Future<ForgeExecutionConsentRevocationResult> Function({
+      required ForgeDeviceOwner owner,
+      required String grantID,
+      required String idempotencyKey,
+    });
+
 /// Reads one explicitly supplied, owner-bound Runner dispatch-plan preview.
 ///
 /// The request carries the Conversation/Run/Attempt/lease declaration that
